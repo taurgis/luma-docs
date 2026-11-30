@@ -186,6 +186,22 @@ const Sidebar: React.FC = () => {
             </a>
           )}
         </div>
+        {config.navigation.showBuyMeACoffeeLink && config.links.buyMeACoffee && (
+          <div className="mt-3 flex justify-center">
+            <a
+              href={config.links.buyMeACoffee}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buy me a coffee"
+            >
+              <img
+                src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+                alt="Buy me a coffee"
+                className="h-10 max-w-full rounded-lg"
+              />
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -33,7 +33,10 @@ export const config = {
     order: [],
   },
   branding: { logo: { text: "Luma", accent: "Docs" } },
-  links: { github: "https://github.com/taurgis/luma-docs" },
+  links: {
+    github: "https://github.com/taurgis/luma-docs",
+    buyMeACoffee: "https://buymeacoffee.com/taurgis",
+  },
   seo: { author: "Your Name", keywords: ["documentation", "react"] },
   features: {
     search: true,
@@ -43,6 +46,7 @@ export const config = {
   navigation: {
     showVersionBadge: true,
     showGitHubLink: true,
+    showBuyMeACoffeeLink: true,
     homeGroupLabel: "Getting Started",
   },
 } as const;
@@ -54,6 +58,7 @@ export const config = {
 | -------------------------- | ------------------------------------------ |
 | Rename site                | `config.site.name` + `title`               |
 | Update GitHub link         | `config.links.github`                      |
+| Update Buy Me a Coffee link | `config.links.buyMeACoffee`                |
 | Hide version badge         | `config.navigation.showVersionBadge=false` |
 | Disable search temporarily | `config.features.search=false`             |
 
