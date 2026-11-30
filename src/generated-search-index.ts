@@ -548,7 +548,7 @@ export const GENERATED_SEARCH_INDEX: SearchableItem[] = [
     "pageTitle": "Customization Guide",
     "heading": "What to Change First",
     "headingId": "what-to-change-first",
-    "content": "What to Change First | Goal | Field | | -------------------------- | ------------------------------------------ | | Rename site | + | | Update GitHub link | | | Hide version badge | | | Disable search temporarily | |",
+    "content": "What to Change First | Goal | Field | | -------------------------- | ------------------------------------------ | | Rename site | + | | Update GitHub link | | | Update Buy Me a Coffee link | | | Hide version badge | | | Disable search temporarily | |",
     "description": "",
     "version": null
   },

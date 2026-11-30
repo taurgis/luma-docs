@@ -1,6 +1,6 @@
 # Luma Docs
 
-[![Demo](https://img.shields.io/badge/demo-live-1db954?logo=vercel&logoColor=white)](https://taurgis.github.io/luma-docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-1.0.0-indigo)](#) [![Made for GitHub Pages](https://img.shields.io/badge/optimized-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/)
+[![Demo](https://img.shields.io/badge/demo-live-1db954?logo=vercel&logoColor=white)](https://taurgis.github.io/luma-docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-1.0.0-indigo)](#) [![Made for GitHub Pages](https://img.shields.io/badge/optimized-GitHub%20Pages-24292e?logo=github)](https://pages.github.com/) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/taurgis)
 
 Lightning‑fast, versioned documentation for your project – powered by React 19, MDX, Vite SSG, Tailwind, and automatic GitHub Pages subfolder detection. Drop in MDX → get routes, search, version switcher, SEO, and pre-rendered HTML. Zero yak shaving.
 
@@ -758,6 +758,7 @@ export const config = {
   // Links
   links: {
     github: "https://github.com/your-username/your-repo",
+    buyMeACoffee: "https://buymeacoffee.com/your-username",
     // Add more links as needed
   },
 
@@ -781,6 +782,7 @@ export const config = {
   navigation: {
     showVersionBadge: true,
     showGitHubLink: true,
+    showBuyMeACoffeeLink: true,
   },
 };
 ```
@@ -906,5 +908,11 @@ If you have questions or need help:
 - Check the documentation in the [Demo Site](https://taurgis.github.io/luma-docs/)
 - Open an issue on GitHub
 - Contribute improvements back to the project
+
+### Buy Me a Coffee
+
+If Luma Docs is useful to you, you can support ongoing development:
+
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/taurgis)
 
 ---

@@ -38,6 +38,7 @@ export const config = {
   // Links
   links: {
     github: "https://github.com/taurgis/luma-docs",
+    buyMeACoffee: "https://buymeacoffee.com/taurgis",
     // Add more links as needed
     // twitter: "https://twitter.com/yourusername",
     // discord: "https://discord.gg/yourinvite",
@@ -70,6 +71,7 @@ export const config = {
   navigation: {
     showVersionBadge: true,
     showGitHubLink: true,
+    showBuyMeACoffeeLink: true,
     // Label used for grouping the root ("/" index) page in the sidebar
     // Change to something like "Introduction" or "Overview" to customize
     homeGroupLabel: 'Getting Started'
