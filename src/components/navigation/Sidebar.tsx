@@ -2,7 +2,6 @@ import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 
-import { BuyMeACoffeeIcon } from '@/components/content/icons';
 import VersionBadge from '@/components/layout/VersionBadge';
 import VersionSwitcher from '@/components/layout/VersionSwitcher';
 import Search from '@/components/search/Search';
@@ -171,7 +170,7 @@ const Sidebar: React.FC = () => {
       
       {/* Links Section */}
       <div className="mt-4 pt-4 border-t border-slate-200">
-        <div className="flex justify-center items-center gap-2">
+        <div className="flex justify-center gap-4">
           {config.navigation.showGitHubLink && config.links.github && (
             <a
               href={config.links.github}
@@ -186,19 +185,23 @@ const Sidebar: React.FC = () => {
               <span>GitHub</span>
             </a>
           )}
-          {config.navigation.showBuyMeACoffeeLink && config.links.buyMeACoffee && (
+        </div>
+        {config.navigation.showBuyMeACoffeeLink && config.links.buyMeACoffee && (
+          <div className="mt-3 flex justify-center">
             <a
               href={config.links.buyMeACoffee}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors"
-              title="Buy Me a Coffee"
+              aria-label="Buy me a coffee"
             >
-              <BuyMeACoffeeIcon className="w-5 h-5" />
-              <span>Coffee</span>
+              <img
+                src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+                alt="Buy me a coffee"
+                className="h-10 max-w-full rounded-lg"
+              />
             </a>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
