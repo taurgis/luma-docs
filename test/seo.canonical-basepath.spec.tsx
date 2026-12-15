@@ -19,13 +19,8 @@ vi.mock('../src/components/seo/Breadcrumbs', () => ({ default: () => <div /> }))
 vi.mock('../src/components/content/MDXWrapper', () => ({ default: ({ children }: { children?: React.ReactNode }) => <div>{children}</div> }));
 vi.mock('../src/app/layout/ErrorBoundary', () => ({ default: ({ children }: { children?: React.ReactNode }) => <>{children}</> }));
 
-// Spy on Head insertion inside SEO - instead, mock SEO to capture canonical href passed
-let capturedCanonical: string | undefined;
-vi.mock('../src/components/seo/SEO', () => ({
-  default: ({ canonical, baseUrl }: { canonical?: string; baseUrl?: string }) => {
-    capturedCanonical = `${baseUrl || ''}${canonical?.startsWith('/') ? canonical.substring(1) : canonical}`;
-    return <></>;
-  }
+vi.mock('vite-react-ssg', () => ({
+  Head: ({ children }: { children: React.ReactNode }) => <>{children}</>
 }));
 
 import Layout from '../src/app/layout/Layout';
@@ -48,6 +43,8 @@ describe('Canonical URL with base path', () => {
 
   it('joins base origin + base path + route path', () => {
     renderGuide();
-    expect(capturedCanonical).toMatch(/\/docs\/guide\/?$/);
+    const canonical = `${window.location.origin}/docs/guide`;
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(canonical);
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(canonical);
   });
 });

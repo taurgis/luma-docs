@@ -52,7 +52,7 @@ const MDXPage: React.FC<MDXPageProps> = ({ children, meta: explicitMeta }) => {
     ? `${window.location.protocol}//${window.location.host}`
     : '';
   const normalizedBasePath = basePath.endsWith('/') ? basePath : `${basePath}/`;
-  const baseUrl = `${baseOrigin}${normalizedBasePath}`.replace(/\/+/g, '/');
+  const baseUrl = `${baseOrigin}${normalizedBasePath.replace(/\/+/g, '/')}`;
 
   // Build breadcrumbs (omit if feature disabled)
   let breadcrumbs: BreadcrumbItem[] | undefined;

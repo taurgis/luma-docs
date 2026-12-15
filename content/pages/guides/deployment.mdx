@@ -23,12 +23,17 @@ Luma Docs is optimized for **GitHub Pages** and any static host. The key differe
 | Custom Domain (CNAME)                               | `https://docs.example.com/`        | `/`              |
 | Forced Preview (`VITE_FORCE_BASE=/preview/`)        | Any                                | `/preview/`      |
 
-The resolver checks (in order):
+The asset base resolver checks, in order:
 
-1. `VITE_FORCE_BASE`
-2. `SITE_URL` (exported by CI step if present)
-3. `GITHUB_REPOSITORY` (`owner/name`)
-4. Git remote origin URL (parses repo name)
+1. `VITE_ASSUME_ROOT=1`
+2. `VITE_FORCE_BASE`
+3. `VITE_BASE_PATH`
+4. A `CNAME` file in the project root or `public/`
+5. `GITHUB_REPOSITORY` (`owner/name`)
+6. The Git remote origin URL
+7. The root path `/` if none applies
+
+`SITE_URL` sets the public origin for the generated sitemap. Set `VITE_FORCE_BASE` to match a custom deployment prefix.
 
 ## Local Development in a Subfolder
 
@@ -100,7 +105,7 @@ Useful for staging docs at `https://username.github.io/repo-pr-123/`:
 VITE_FORCE_BASE=/repo-pr-123/ npm run build
 ```
 
-Upload `dist/` to that path on any static host (Cloudflare Pages, Netlify, S3) and everything functions identically.
+Upload the contents of `dist/` under `/repo-pr-123/` on your static host. Open a nested page on the exact public origin and path in a fresh browser profile. In the Network panel, check that the page's CSS and JavaScript requests use the same prefix and return 200. A page can load with HTTP 200 while its assets return 404 if the build prefix and deployment mount differ.
 
 ## Extending Deployment
 
